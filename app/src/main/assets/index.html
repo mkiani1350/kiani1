@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a"><title>دستیار تعمیرکار پکیج</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--bg:#f2f5f8;--card:#fff;--text:#172536;--muted:#68798a;--line:#dce4eb;--orange:#bd681b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+header{background:var(--navy);color:#fff;padding:20px 16px 18px;border-radius:0 0 20px 20px}
+header h1{font-size:20px;margin:0 0 7px}header p{margin:0;color:#d5e2ef;font-size:12px}
+main{max-width:900px;margin:auto;padding:14px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-2px}
+.stat,.panel,.tile{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px}
+.stat b{display:block;font-size:20px;color:var(--blue);margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:16px;margin:20px 2px 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.tile{cursor:pointer;text-align:right;min-height:82px}.tile strong{display:block;margin-bottom:7px}.tile small{color:var(--muted);line-height:1.7}
+.panel{margin-top:10px}.hidden{display:none!important}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;margin:5px 0 10px}
+button{font:inherit;border:0;border-radius:9px;padding:11px 14px;background:var(--blue);color:#fff;cursor:pointer}
+button.secondary{background:#e8eef4;color:var(--navy)}button.danger{background:#a83232}
+label{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item b{display:block;margin-bottom:5px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.notice{border-right:4px solid var(--orange);background:#fff6e9;padding:11px;border-radius:8px;line-height:1.9;font-size:12px;margin:10px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:3}
+nav button{background:transparent;color:var(--navy);font-size:11px;padding:8px 5px}
+nav button.active{color:var(--blue);font-weight:bold}
+.actions{display:flex;gap:7px;margin-top:8px}.actions button{font-size:12px;padding:8px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:18px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><h1>دستیار تعمیرکار پکیج</h1><p>بانک فنی، مدیریت مشتری و ثبت خدمات — مدیریت مشتری، سرویس، موجودی و حساب خدمات</p></header>
+<main>
+<section id="dashboard">
+<div class="stats">
+<div class="stat"><b id="countCustomers">۰</b><span>مشتری ثبت‌شده</span></div>
+<div class="stat"><b id="countJobs">۰</b><span>سرویس ثبت‌شده</span></div>
+<div class="stat"><b id="countFaults">۰</b><span>کد فنی تأییدشده</span></div>
+</div>
+<h2>دسترسی سریع</h2>
+<div class="grid">
+<button class="tile" onclick="show('faults')"><strong>جستجوی خطا</strong><small>بر اساس برند، مدل یا کد</small></button>
+<button class="tile" onclick="show('customers')"><strong>مدیریت مشتریان</strong><small>ثبت مشخصات و سوابق</small></button>
+<button class="tile" onclick="show('jobs')"><strong>ثبت سرویس</strong><small>شرح درخواست و نتیجه کار</small></button>
+<button class="tile" onclick="show('appliances')"><strong>دستگاه‌های مشتریان</strong><small>ثبت مدل و شماره سریال</small></button>
+<button class="tile" onclick="show('parts')"><strong>قطعات و موجودی</strong><small>ثبت قطعه و کنترل موجودی</small></button>
+<button class="tile" onclick="show('brands')"><strong>برندها و مدل‌ها</strong><small>ساختار بانک دستگاه‌ها</small></button>
+<button class="tile" onclick="show('finance')"><strong>گزارش مالی</strong><small>جمع اجرت و هزینه‌های ثبت‌شده</small></button>
+<button class="tile" onclick="show('backup')"><strong>پشتیبان‌گیری</strong><small>خروجی و بازیابی اطلاعات</small></button>
+<button class="tile" onclick="show('safety')"><strong>ایمنی کار</strong><small>محدودیت‌ها و هشدارها</small></button>
+</div>
+<div class="notice"><b>محدودیت ایمنی:</b> این برنامه مرجع آموزشی و ثبت اطلاعات است. بازکردن مسیر گاز، تنظیم احتراق، دستکاری شیر گاز، دودکش یا مدار برق داخلی نباید به‌عنوان کار خانگی انجام شود؛ این موارد به تکنسین واجد صلاحیت و دستورالعمل سازنده نیاز دارند.</div>
+</section>
+
+<section id="faults" class="hidden">
+<h2>جستجوی بانک خطا</h2><div class="panel">
+<label>عبارت جستجو (کد، برند یا مدل)</label><input id="faultQuery" placeholder="مثلاً E1 یا ایران رادیاتور">
+<div id="faultResults" class="muted">هنوز بانک خطای تأییدشده‌ای وارد نشده است. اطلاعات باید از دفترچه همان مدل وارد و اعتبارسنجی شود.</div>
+</div></section>
+
+<section id="brands" class="hidden"><h2>برندها و مدل‌ها</h2><div class="panel">
+<p>ساختار اولیه برای توسعه بانک دستگاه‌ها:</p><div id="brandList"></div>
+<p class="muted">نام برند به‌تنهایی برای انتساب کد خطا کافی نیست. هر مدل باید به دفترچه و نسخه برد متناظر متصل شود.</p>
+</div></section>
+
+<section id="appliances" class="hidden"><h2>دستگاه‌های مشتریان</h2><div class="panel">
+<label>مالک دستگاه</label><select id="apCustomer"></select>
+<label>برند</label><input id="apBrand" placeholder="نام برند">
+<label>مدل دقیق</label><input id="apModel" placeholder="مدل روی پلاک دستگاه">
+<label>شماره سریال (اختیاری)</label><input id="apSerial">
+<label>یادداشت</label><textarea id="apNote" rows="2"></textarea>
+<button onclick="addAppliance()">ثبت دستگاه</button></div><div class="panel" id="applianceList"></div></section>
+<section id="parts" class="hidden"><h2>قطعات و موجودی</h2><div class="panel">
+<label>نام قطعه</label><input id="pName" placeholder="نام قطعه">
+<div class="row"><div><label>موجودی</label><input id="pQty" type="number" min="0" step="0.01" value="0"></div><div><label>قیمت واحد</label><input id="pPrice" type="number" min="0" value="0"></div></div>
+<label>یادداشت</label><input id="pNote"><button onclick="addPart()">ثبت قطعه</button></div><div class="panel" id="partList"></div></section>
+<section id="customers" class="hidden"><h2>مدیریت مشتریان</h2><div class="panel">
+<label>نام مشتری</label><input id="cName" placeholder="نام و نام خانوادگی">
+<label>شماره تماس</label><input id="cPhone" inputmode="tel" placeholder="شماره تماس">
+<label>نشانی</label><textarea id="cAddress" rows="2" placeholder="نشانی مشتری"></textarea>
+<button onclick="addCustomer()">ثبت مشتری</button></div><div class="panel"><label>جستجوی مشتری</label><input id="customerQuery" placeholder="نام، تلفن یا نشانی"></div><div class="panel" id="customerList"></div></section>
+
+<section id="jobs" class="hidden"><h2>ثبت سرویس و تعمیر</h2><div class="panel">
+<label>مشتری</label><select id="jobCustomer"></select>
+<label>دستگاه ثبت‌شده (اختیاری)</label><select id="jobAppliance"></select>
+<label>برند و مدل دستگاه</label><input id="jobModel" placeholder="مثلاً برند / مدل دقیق">
+<label>وضعیت سرویس</label><select id="jobStatus"><option value="ثبت‌شده">ثبت‌شده</option><option value="در انتظار قطعه">در انتظار قطعه</option><option value="در حال انجام">در حال انجام</option><option value="تکمیل‌شده">تکمیل‌شده</option><option value="ارجاع‌شده">ارجاع‌شده</option></select>
+<label>شرح درخواست مشتری</label><textarea id="jobIssue" rows="2"></textarea>
+<label>اقدام ثبت‌شده / نتیجه بازدید</label><textarea id="jobResult" rows="3"></textarea>
+<label>قطعه مصرفی از موجودی (اختیاری)</label><select id="jobPartSelect"></select>
+<label>تعداد مصرف</label><input id="jobPartQty" type="number" min="0.01" step="0.01" value="1">
+<div class="row"><div><label>اجرت (تومان)</label><input id="jobLabor" type="number" min="0" step="1"></div><div><label>هزینه قطعه و سایر هزینه‌ها (تومان)</label><input id="jobCost" type="number" min="0" step="1"></div></div>
+<label>مبلغ دریافت‌شده تا این لحظه (تومان)</label><input id="jobPaid" type="number" min="0" step="1" value="0">
+<button onclick="addJob()">ذخیره سرویس</button></div><div class="panel"><label>جستجوی سرویس</label><input id="jobQuery" placeholder="نام مشتری، مدل، شرح یا وضعیت"></div><div class="panel" id="jobList"></div></section>
+
+<section id="finance" class="hidden"><h2>گزارش مالی خدمات</h2><div class="panel">
+<label>جستجو در مشتری، مدل و شرح سرویس</label><input id="financeQuery" placeholder="عبارت جستجو">
+<div class="row"><div><label>وضعیت سرویس</label><select id="financeStatus"><option value="">همه وضعیت‌ها</option><option>ثبت‌شده</option><option>در انتظار قطعه</option><option>در حال انجام</option><option>تکمیل‌شده</option><option>ارجاع‌شده</option></select></div><div><label>از تاریخ</label><input id="financeFrom" type="date"></div><div><label>تا تاریخ</label><input id="financeTo" type="date"></div></div>
+<div id="financeSummary" class="notice">مبالغ بر اساس اطلاعات ثبت‌شده محاسبه می‌شوند.</div><div id="financeList"></div>
+<p class="muted">این گزارش جمع مبالغ ثبت‌شده برای اجرت و هزینه قطعات است؛ سود، درآمد خالص، بهای تمام‌شده واقعی یا مبالغ وصول‌شده را محاسبه نمی‌کند.</p>
+</div></section>
+
+<section id="backup" class="hidden"><h2>پشتیبان‌گیری محلی</h2><div class="panel">
+<p class="muted">در نسخه اندروید، اطلاعات در پایگاه‌داده SQLite محلی و بدون نیاز به اینترنت نگهداری می‌شود. در اجرای مستقیم فایل HTML، از حافظه مرورگر استفاده می‌شود. حذف داده‌های برنامه یا پاک‌کردن حافظه ممکن است اطلاعات را از بین ببرد؛ مرتب خروجی بگیرید.</p>
+<button onclick="exportData()">دریافت فایل پشتیبان JSON</button><hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+<label>بازیابی از فایل JSON</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="secondary" onclick="importData()">بازیابی اطلاعات</button>
+</div></section>
+
+<section id="safety" class="hidden"><h2>حدود استفاده ایمن</h2><div class="panel">
+<div class="notice">این نسخه فقط برای ثبت سوابق و مرجع اطلاعاتی است و جایگزین آموزش حرفه‌ای، دفترچه سازنده یا مقررات محلی نیست.</div>
+<ul class="muted"><li>در صورت بوی گاز، از روشن‌کردن کلیدها و ایجاد جرقه خودداری و محل را ترک کنید؛ از بیرون محل با امداد گاز/اورژانس مربوط تماس بگیرید.</li><li>برای نشتی، احتراق ناقص، دودکش، مبدل و قطعات گازسوز، کار را به تکنسین مجاز بسپارید.</li><li>هیچ کد خطایی به‌تنهایی خرابی قطعه مشخصی را اثبات نمی‌کند.</li><li>پیش از ثبت راهکار فنی، مدل دقیق و نسخه دفترچه سازنده باید مشخص باشد.</li></ul>
+</div></section>
+<footer>نسخه ۰.۱۲ — ذخیره‌سازی محلی SQLite</footer>
+</main>
+<nav>
+<button class="active" onclick="show('dashboard',this)">خانه</button><button onclick="show('faults',this)">خطاها</button><button onclick="show('customers',this)">مشتریان</button><button onclick="show('jobs',this)">سرویس‌ها</button><button onclick="show('backup',this)">پشتیبان</button>
+</nav>
+<script>
+const DB='boiler_assistant_v1';
+let data={customers:[],jobs:[],faults:[],parts:[],appliances:[],brands:[
+{name:'ایران رادیاتور',models:['M24FF','E24FF','B24FF','L24FF','K24FF','ECO']},
+{name:'بوتان',models:['Perla','Perla Pro','Verona','CV']},
+{name:'لورچ',models:[]},{name:'ایساتیس',models:[]},{name:'آریستون',models:[]},
+{name:'بوش',models:[]},{name:'فرولی',models:[]},{name:'گلدیران',models:[]},{name:'تاچی',models:[]}
+]};
+function load(){try{let s=(window.AndroidStorage&&AndroidStorage.load)?AndroidStorage.load():localStorage.getItem(DB);if(s)data=JSON.parse(s);data.customers=data.customers||[];data.jobs=data.jobs||[];data.faults=data.faults||[];data.parts=data.parts||[];data.appliances=data.appliances||[];data.brands=data.brands||[]}catch(e){console.error('load failed',e)}}
+function save(){try{const payload=JSON.stringify(data);if(window.AndroidStorage&&AndroidStorage.save){if(!AndroidStorage.save(payload))throw new Error('SQLite save failed')}else localStorage.setItem(DB,payload);render();if(typeof renderFinance==='function')renderFinance();return true}catch(e){alert('ذخیره اطلاعات انجام نشد: '+e.message);return false}}
+function fa(n){return Number(n||0).toLocaleString('fa-IR')}
+let lastGeneratedId=0;
+function nextId(){const current=Date.now();lastGeneratedId=Math.max(current,lastGeneratedId+1);return lastGeneratedId}
+function show(id,btn){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');render();if(id==='finance'&&typeof renderFinance==='function')renderFinance()}
+function addCustomer(){let name=cName.value.trim();if(!name){alert('نام مشتری را وارد کنید');return}const item={id:nextId(),name,phone:cPhone.value.trim(),address:cAddress.value.trim()};data.customers.push(item);if(save()){cName.value=cPhone.value=cAddress.value=''}else data.customers=data.customers.filter(x=>x!==item)}
+function addJob(){
+ if(!data.customers.length){alert('ابتدا مشتری ثبت کنید');return}
+ const issue=jobIssue.value.trim(), result=jobResult.value.trim();
+ if(!issue){alert('شرح درخواست را وارد کنید');return}
+ const partId=jobPartSelect.value||'', qty=Number(jobPartQty.value||0);
+ const extraCost=Number(jobCost.value||0), labor=Number(jobLabor.value||0), paid=Number(jobPaid.value||0);
+ if(!Number.isSafeInteger(extraCost)||!Number.isSafeInteger(labor)||!Number.isSafeInteger(paid)||extraCost<0||labor<0||paid<0){alert('مبالغ باید عدد صحیح، معتبر و غیرمنفی باشند');return}
+ if(partId&&(!Number.isFinite(qty)||qty<=0)){alert('تعداد قطعه باید عدد معتبر و بیشتر از صفر باشد');return}
+ const selectedCustomer=String(jobCustomer.value||'');
+ if(!selectedCustomer||!data.customers.some(c=>String(c.id)===selectedCustomer)){alert('مشتری معتبر انتخاب نشده است');return}
+ const selectedAp=jobAppliance.value||'';
+ if(selectedAp){const appliance=data.appliances.find(a=>String(a.id)===String(selectedAp));if(!appliance||String(appliance.customerId)!==selectedCustomer){alert('دستگاه انتخاب‌شده متعلق به این مشتری نیست');return}}
+ let part=null, totalCost=extraCost;
+ if(partId){part=data.parts.find(p=>String(p.id)===String(partId));if(!part||!Number.isFinite(Number(part.qty))||Number(part.qty)<qty){alert('موجودی قطعه کافی نیست یا تعداد معتبر نیست');return}totalCost+=Number(part.price||0)*qty}
+ if(paid>labor+totalCost){alert('مبلغ دریافتی نمی‌تواند از مبلغ کل سرویس بیشتر باشد');return}
+ const job={id:nextId(),customerId:Number(selectedCustomer),applianceId:selectedAp||null,model:jobModel.value.trim(),issue,result,status:jobStatus.value,part:part?part.name+' × '+qty:'',partId:partId||null,partQty:partId?qty:0,labor,cost:totalCost,paid,date:new Date().toISOString()};
+ const oldQty=part?Number(part.qty):null;
+ if(part)part.qty=oldQty-qty;
+ data.jobs.push(job);
+ if(save()){
+  jobIssue.value=jobResult.value=jobModel.value=jobLabor.value=jobCost.value='';jobPaid.value='0';jobPartSelect.value='';jobPartQty.value='1';
+ }else{
+  data.jobs=data.jobs.filter(x=>x!==job);if(part)part.qty=oldQty;
+ }
+}
+function addAppliance(){let customerId=apCustomer.value,brand=apBrand.value.trim(),model=apModel.value.trim();if(!customerId||!brand||!model){alert('مالک، برند و مدل را وارد کنید');return}const item={id:nextId(),customerId:Number(customerId),brand,model,serialNumber:apSerial.value.trim(),note:apNote.value.trim()};data.appliances.push(item);if(save())apBrand.value=apModel.value=apSerial.value=apNote.value='';else data.appliances=data.appliances.filter(x=>x!==item)}
+function addPart(){let name=pName.value.trim(),qty=Number(pQty.value||0),price=Number(pPrice.value||0);if(!name||qty<0||price<0){alert('نام قطعه و مقادیر معتبر را وارد کنید');return}const item={id:nextId(),name,qty,price,note:pNote.value.trim()};data.parts.push(item);if(save()){pName.value=pNote.value='';pQty.value='0';pPrice.value='0'}else data.parts=data.parts.filter(x=>x!==item)}
+function adjustPart(id,delta){let p=data.parts.find(x=>x.id===id);if(!p)return;if(Number(p.qty||0)+delta<0){alert('موجودی نمی‌تواند منفی شود');return}p.qty=Number(p.qty||0)+delta;save()}
+function del(type,id){
+ const key=String(id);
+ if(type==='customers' && (data.appliances.some(a=>String(a.customerId)===key)||data.jobs.some(j=>String(j.customerId)===key))){alert('این مشتری سابقه دستگاه یا سرویس دارد؛ ابتدا سوابق وابسته را تعیین تکلیف کنید.');return}
+ if(type==='appliances' && data.jobs.some(j=>String(j.applianceId)===key)){alert('برای این دستگاه سرویس ثبت شده است؛ حذف آن مجاز نیست.');return}
+ if(type==='parts' && data.jobs.some(j=>String(j.partId)===key)){alert('این قطعه در سوابق سرویس استفاده شده است؛ حذف آن مجاز نیست.');return}
+ if(!confirm('این مورد حذف شود؟'))return;
+ if(type==='jobs'){
+   const job=data.jobs.find(x=>String(x.id)===key);
+   if(job && job.partId && Number(job.partQty||0)>0){
+     const part=data.parts.find(p=>String(p.id)===String(job.partId));
+     if(part) part.qty=Number(part.qty||0)+Number(job.partQty||0);
+   }
+ }
+ data[type]=data[type].filter(x=>String(x.id)!==key);save()
+}
+function editJob(id){
+ const j=data.jobs.find(x=>String(x.id)===String(id));if(!j)return;
+ const issue=prompt('شرح درخواست:',j.issue||'');if(issue===null)return;
+ const result=prompt('نتیجه یا اقدام ثبت‌شده:',j.result||'');if(result===null)return;
+ const status=prompt('وضعیت سرویس:',j.status||'ثبت‌شده');if(status===null)return;
+ const laborRaw=prompt('مبلغ اجرت:',String(j.labor||0));if(laborRaw===null)return;
+ const costRaw=prompt('هزینه قطعه/سایر هزینه ثبت‌شده (بدون تغییر قطعه انبار):',String(j.cost||0));if(costRaw===null)return;
+ const paidRaw=prompt('مبلغ دریافت‌شده تا این لحظه:',String(j.paid||0));if(paidRaw===null)return;
+ const labor=Number(laborRaw),cost=Number(costRaw),paid=Number(paidRaw);
+ if(!Number.isSafeInteger(labor)||!Number.isSafeInteger(cost)||!Number.isSafeInteger(paid)||labor<0||cost<0||paid<0||paid>labor+cost){alert('مبالغ باید عدد صحیح و غیرمنفی باشند و دریافتی از مبلغ کل بیشتر نباشد.');return}
+ j.issue=issue.trim();j.result=result.trim();j.status=status.trim()||'ثبت‌شده';j.labor=labor;j.cost=cost;j.paid=paid;save();
+}
+function render(){
+countCustomers.textContent=fa(data.customers.length);countJobs.textContent=fa(data.jobs.length);countFaults.textContent=fa(data.faults.length);
+const cq=(document.getElementById('customerQuery')?.value||'').trim().toLowerCase();customerList.innerHTML=data.customers.filter(c=>JSON.stringify(c).toLowerCase().includes(cq)).map(c=>`<div class="item"><b>${esc(c.name)}</b><div class="muted">${esc(c.phone)} — ${esc(c.address)}</div><div class="actions"><button class="danger" onclick="del('customers',${c.id})">حذف</button></div></div>`).join('')||'<p class="muted">مشتری ثبت نشده است.</p>';
+jobCustomer.innerHTML=data.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">ابتدا مشتری ثبت کنید</option>';
+apCustomer.innerHTML=data.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">ابتدا مشتری ثبت کنید</option>';
+jobAppliance.innerHTML='<option value="">بدون اتصال به دستگاه</option>'+data.appliances.map(a=>{let c=data.customers.find(x=>x.id===a.customerId);return `<option value="${a.id}">${esc(c?.name||'')} — ${esc(a.brand)} ${esc(a.model)}</option>`}).join('');
+jobPartSelect.innerHTML='<option value="">بدون مصرف قطعه از انبار</option>'+data.parts.map(p=>`<option value="${p.id}">${esc(p.name)} — موجودی: ${fa(p.qty)}</option>`).join('');
+applianceList.innerHTML=data.appliances.map(a=>{let c=data.customers.find(x=>x.id===a.customerId);return `<div class="item"><b>${esc(a.brand)} ${esc(a.model)}</b><div class="muted">مالک: ${esc(c?.name||'نامشخص')} | سریال: ${esc(a.serialNumber||'ثبت نشده')}<br>${esc(a.note||'')}</div><div class="actions"><button class="danger" onclick="del('appliances',${a.id})">حذف دستگاه</button></div></div>`}).join('')||'<p class="muted">دستگاهی ثبت نشده است.</p>';
+partList.innerHTML=data.parts.map(p=>`<div class="item"><b>${esc(p.name)}</b><div class="muted">موجودی: ${fa(p.qty)} | قیمت واحد: ${fa(p.price)}<br>${esc(p.note||'')}</div><div class="actions"><button class="secondary" onclick="adjustPart(${p.id},1)">افزایش یک واحد</button><button class="secondary" onclick="adjustPart(${p.id},-1)">کاهش یک واحد</button><button class="danger" onclick="del('parts',${p.id})">حذف</button></div></div>`).join('')||'<p class="muted">قطعه‌ای ثبت نشده است.</p>';
+const jq=(document.getElementById('jobQuery')?.value||'').trim().toLowerCase();jobList.innerHTML=data.jobs.filter(j=>{let c=data.customers.find(x=>String(x.id)===String(j.customerId));return (JSON.stringify(j)+' '+(c?.name||'')).toLowerCase().includes(jq)}).slice().reverse().map(j=>{let c=data.customers.find(x=>x.id===j.customerId);return `<div class="item"><b>${esc(c?.name||'مشتری حذف‌شده')} — ${esc(j.model)}</b><div class="muted">${new Date(j.date).toLocaleDateString('fa-IR')} | ${esc(j.issue)}<br>${esc(j.result)}<br>وضعیت: ${esc(j.status||'ثبت‌شده')}<br>قطعه: ${esc(j.part)} | جمع هزینه: ${fa(j.labor+j.cost)}</div><div class="actions"><button class="secondary" onclick="editJob(${j.id})">ویرایش</button><button class="danger" onclick="del('jobs',${j.id})">حذف</button></div></div>`}).join('')||'<p class="muted">سرویسی ثبت نشده است.</p>';
+brandList.innerHTML=data.brands.map(b=>`<div class="item"><b>${esc(b.name)}</b><div class="muted">${b.models.length?b.models.map(esc).join('، '):'مدل‌ها هنوز مستند و وارد نشده‌اند'}</div></div>`).join('');
+}
+
+function renderFinance(){
+ const q=(document.getElementById('financeQuery')?.value||'').trim().toLowerCase();
+ const st=document.getElementById('financeStatus')?.value||'';
+ const from=document.getElementById('financeFrom')?.value||'';
+ const to=document.getElementById('financeTo')?.value||'';
+ const rows=data.jobs.filter(j=>{
+  const c=data.customers.find(x=>String(x.id)===String(j.customerId));
+  const d=(j.date||'').slice(0,10);
+  return (!q||(JSON.stringify(j)+' '+(c?.name||'')).toLowerCase().includes(q))&&(!st||(j.status||'ثبت‌شده')===st)&&(!from||d>=from)&&(!to||d<=to);
+ });
+ const labor=rows.reduce((s,j)=>s+Number(j.labor||0),0);
+ const parts=rows.reduce((s,j)=>s+Number(j.cost||0),0);
+ const total=labor+parts;
+ const received=rows.reduce((s,j)=>s+Number(j.paid||0),0);
+ const balance=total-received;
+ financeSummary.textContent='تعداد سرویس: '+fa(rows.length)+' | جمع اجرت: '+fa(labor)+' | جمع هزینه ثبت‌شده: '+fa(parts)+' | مبلغ کل: '+fa(total)+' تومان | دریافتی: '+fa(received)+' تومان | مانده: '+fa(balance)+' تومان';
+ financeList.innerHTML=rows.slice().reverse().map(j=>{
+  const c=data.customers.find(x=>String(x.id)===String(j.customerId));
+  return `<div class="item"><b>${esc(c?.name||'مشتری حذف‌شده')} — ${esc(j.model||'مدل ثبت نشده')}</b><div class="muted">${new Date(j.date||Date.now()).toLocaleDateString('fa-IR')} | ${esc(j.status||'ثبت‌شده')}<br>اجرت: ${fa(j.labor)} | هزینه ثبت‌شده: ${fa(j.cost)} | مبلغ کل: ${fa(Number(j.labor||0)+Number(j.cost||0))} تومان<br>دریافتی: ${fa(j.paid||0)} تومان | مانده: ${fa(Math.max(0,Number(j.labor||0)+Number(j.cost||0)-Number(j.paid||0)))} تومان</div><div class="actions"><button class="secondary" onclick="editJob(${j.id})">ویرایش / ثبت دریافت</button></div></div>`;
+ }).join('')||'<p class="muted">برای این فیلتر موردی ثبت نشده است.</p>';
+}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+faultQuery.addEventListener('input',()=>{let q=faultQuery.value.toLowerCase();let hits=data.faults.filter(f=>JSON.stringify(f).toLowerCase().includes(q));faultResults.innerHTML=hits.length?hits.map(f=>`<div class="item"><b>${esc(f.code)} — ${esc(f.brand)} / ${esc(f.model)}</b><div>${esc(f.description)}</div><div class="muted">منبع: ${esc(f.source||'ثبت نشده')} | وضعیت: ${esc(f.status||'نیازمند بررسی')}</div></div>`).join(''):'موردی در بانک ثبت نشده است.'});
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='boiler-assistant-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function validateBackup(x){
+ const keys=['customers','jobs','brands','parts','appliances','faults'];
+ if(!x||typeof x!=='object'||!keys.every(k=>Array.isArray(x[k])))return false;
+ const uniqueIds=arr=>{const seen=new Set();for(const item of arr){if(!item||item.id===undefined||item.id===null||String(item.id).trim()==='')return null;const id=String(item.id);if(seen.has(id))return null;seen.add(id)}return seen};
+ const customerIds=uniqueIds(x.customers),partIds=uniqueIds(x.parts),applianceIds=uniqueIds(x.appliances);
+ if(!customerIds||!partIds||!applianceIds||!uniqueIds(x.jobs)||!uniqueIds(x.faults))return false;
+ const brandNames=x.brands.map(b=>String(b?.name||'').trim());if(brandNames.some(n=>!n)||new Set(brandNames).size!==brandNames.length)return false;
+ if(x.brands.some(b=>!Array.isArray(b.models||[])))return false;
+ if(x.appliances.some(a=>a.customerId!=null&&!customerIds.has(String(a.customerId))))return false;
+ if(x.jobs.some(j=>j.customerId!=null&&!customerIds.has(String(j.customerId))))return false;
+ if(x.jobs.some(j=>j.applianceId!=null&&!applianceIds.has(String(j.applianceId))))return false;
+ if(x.jobs.some(j=>j.partId!=null&&!partIds.has(String(j.partId))))return false;
+ if(x.jobs.some(j=>j.applianceId!=null&&j.customerId!=null&&String(x.appliances.find(a=>String(a.id)===String(j.applianceId)).customerId)!==String(j.customerId)))return false;
+ if(x.parts.some(p=>!Number.isFinite(Number(p.qty??p.quantity??0))||Number(p.qty??p.quantity??0)<0||!Number.isFinite(Number(p.price??0))||Number(p.price??0)<0))return false;
+ if(x.jobs.some(j=>{const labor=Number(j.labor||0),cost=Number(j.cost||j.partCost||0),paid=Number(j.paid||0);return !Number.isFinite(labor)||!Number.isFinite(cost)||!Number.isFinite(paid)||labor<0||cost<0||paid<0||paid>labor+cost}))return false;
+ return true;
+}
+function importData(){let f=restoreFile.files[0];if(!f){alert('فایل را انتخاب کنید');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!validateBackup(x))throw new Error('invalid structure');if(!confirm('اطلاعات فعلی با فایل جایگزین شود؟'))return;const previous=data;data=x;if(!save()){data=previous;return}alert('بازیابی انجام شد')}catch(e){alert('فایل پشتیبان معتبر نیست یا ارتباط شناسه‌ها ناسازگار است')}};r.readAsText(f)}
+load();render();
+['customerQuery','jobQuery','financeQuery','financeStatus','financeFrom','financeTo'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{render();renderFinance()});if(el&&el.tagName==='SELECT')el.addEventListener('change',()=>{renderFinance()})});
+renderFinance();
+</script></body></html>
